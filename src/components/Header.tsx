@@ -115,7 +115,7 @@ export function Header() {
               aria-haspopup="true"
               aria-expanded={servicesOpen}
               className={`flex items-center gap-1 bg-transparent border-none cursor-pointer ${navLinkClass(false)}`}
-              onClick={() => setServicesOpen(!servicesOpen)}
+              onClick={() => setServicesOpen(true)}
               onFocus={() => setServicesOpen(true)}
             >
               Palvelut
