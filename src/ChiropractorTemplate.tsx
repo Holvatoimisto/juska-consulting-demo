@@ -127,9 +127,20 @@ export function ChiropractorTemplate() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.2 }}
-            className="font-cormorant text-[38px] md:text-[50px] lg:text-[60px] font-semibold text-white leading-[1.08] mb-7 md:[@media(max-height:800px)]:mb-4 max-w-[720px]"
+            className="font-cormorant text-[35px] md:text-[50px] lg:text-[60px] font-semibold text-white leading-[1.12] md:leading-[1.08] mb-7 md:[@media(max-height:800px)]:mb-4 max-w-[720px]"
           >
-            {tStr('hero.headline')}
+            {/* Mobile-only line breaks for balanced wrapping; spans are inline
+                on md+ so desktop rendering is unchanged. */}
+            {(() => {
+              const words = tStr('hero.headline').split(' ');
+              const lines = [words.slice(0, 1), words.slice(1, 3), words.slice(3)].filter((l) => l.length > 0);
+              return lines.map((line, i) => (
+                <span key={i} className="max-md:block">
+                  {line.join(' ')}
+                  {i < lines.length - 1 ? ' ' : ''}
+                </span>
+              ));
+            })()}
           </motion.h1>
 
           {/* Subheadline */}
@@ -147,13 +158,13 @@ export function ChiropractorTemplate() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.55 }}
-            className="flex flex-col sm:flex-row items-center gap-4 mb-11 md:[@media(max-height:800px)]:mb-6"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-11 md:[@media(max-height:800px)]:mb-6"
           >
             <a
               href={businessInfo.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide cursor-pointer bg-white text-[#1E3A44] border border-white shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:bg-[#F3F0EB] hover:shadow-[0_8px_28px_rgba(0,0,0,0.32)] transition-all duration-300`}
+              className={`inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide cursor-pointer bg-white text-[#1E3A44] border border-white shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:bg-[#F3F0EB] hover:shadow-[0_8px_28px_rgba(0,0,0,0.32)] transition-all duration-300`}
             >
               {tStr('hero.bookNow')}
             </a>
@@ -163,26 +174,27 @@ export function ChiropractorTemplate() {
                 event.preventDefault();
                 document.getElementById('palvelut')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="inline-flex min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide text-white border border-white/30 hover:bg-white/10 transition-colors duration-300"
+              className="inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide text-white border border-white/30 hover:bg-white/10 transition-colors duration-300"
             >
               {tStr('hero.exploreServices')}
             </a>
           </motion.div>
 
-          {/* Trust row — Google rating first (verified figures), then the
-              qualifier items, in the master template's minimal inline style. */}
+          {/* Trust items — mobile: three left-aligned bullet rows, one per line;
+              md+: original inline row with separator dots. */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.75 }}
-            className="flex flex-wrap items-center justify-start gap-x-4 gap-y-2 font-inter text-[13px] text-white/85 tracking-[0.02em]"
+            className="flex flex-col items-start gap-y-2.5 md:flex-row md:flex-wrap md:items-center md:gap-x-4 md:gap-y-2 font-inter text-[13px] text-white/85 tracking-[0.02em]"
           >
             <a
               href={businessInfo.googleReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-4 group"
+              className="inline-flex items-center gap-2.5 md:gap-4 group"
             >
+              <span className="w-1 h-1 rounded-full bg-white/50 shrink-0 md:hidden" aria-hidden="true" />
               <span className="inline-flex items-center gap-1.5">
                 <span className="font-semibold text-white/95">{businessInfo.googleRating}</span>
                 <Star size={12} fill="currentColor" strokeWidth={1.6} className="text-[#F2D890]" />
@@ -190,11 +202,12 @@ export function ChiropractorTemplate() {
                   {tStr('hero.googleReviews', { count: businessInfo.googleReviewCount })}
                 </span>
               </span>
-              <span className="text-white/30" aria-hidden="true">•</span>
+              <span className="text-white/30 hidden md:inline" aria-hidden="true">•</span>
             </a>
             {templateData.hero.trustKeys.map((key, i) => (
-              <span key={key} className="inline-flex items-center gap-4">
-                {i > 0 && <span className="text-white/30" aria-hidden="true">•</span>}
+              <span key={key} className="inline-flex items-center gap-2.5 md:gap-4">
+                <span className="w-1 h-1 rounded-full bg-white/50 shrink-0 md:hidden" aria-hidden="true" />
+                {i > 0 && <span className="text-white/30 hidden md:inline" aria-hidden="true">•</span>}
                 <span className="text-white/65">{tStr(key)}</span>
               </span>
             ))}
