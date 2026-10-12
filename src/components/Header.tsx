@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useRef, useEffect, type MouseEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, ChevronDown, Globe, ShoppingBag } from 'lucide-react';
 import { useLang } from '@/contexts/LanguageContext';
@@ -21,7 +21,6 @@ export function Header() {
   const langRef = useRef<HTMLDivElement>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useClickOutside(langRef, () => setLangOpen(false));
@@ -34,15 +33,27 @@ export function Header() {
   }, []);
 
   const isHome = pathname === '/';
-  const isAbout = pathname === '/meista';
   // Homepage hero top state: translucent premium glass header + oversized
   // logo. Everything else (scrolled homepage, all subpages) uses the stable
   // dark navy surface and normal logo.
   const isHomeTop = isHome && !scrolled;
-  const isServices = pathname.startsWith('/palvelut');
-  const isPricing = pathname === '/hinnasto';
-  const isContact = pathname === '/yhteystiedot';
-  const isShop = pathname.startsWith('/verkkokauppa');
+  const navigate = useNavigate();
+
+  // In-page section links: scroll explicitly instead of relying on router
+  // hash handling, which is unreliable under HashRouter.
+  const handleSectionNav =
+    (id: string, after?: () => void) => (event: MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
+      after?.();
+      if (pathname !== '/') {
+        navigate('/');
+        window.setTimeout(() => {
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 200);
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
   const navLinkClass = (active: boolean) =>
     `font-inter text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors duration-300 whitespace-nowrap ${
@@ -69,13 +80,8 @@ export function Header() {
         </Link>
 
         {/* Homepage hero top state (desktop only): oversized circular brand mark
-            anchored to the header container's bottom edge. Unlike the square ME
-            logo, the round VS monogram is never clipped by the header baseline:
-            it hangs fully visible with its center on the header's bottom edge,
-            overlapping the hero. transform-origin sits exactly on the small
-            logo's top-left point in this layer's coordinates, so shrinking
-            never moves it sideways. The black artwork is inverted to white for
-            contrast against the dark header/hero. */}
+            anchored to the header container's bottom edge. The black artwork is
+            inverted to white for contrast against the dark header/hero. */}
         <img
           src={navigationInfo.logo}
           alt=""
@@ -87,71 +93,22 @@ export function Header() {
 
         {/* Desktop nav — centered in the space between the fixed left (logo)
             and right (language + CTA) areas. Shown from xl up: below that the
-            link set no longer fits balanced, so the mobile menu takes over. */}
+            mobile menu takes over. All internal links point to homepage anchors
+            so no legacy ME Massage secondary pages are reachable. */}
         <div className="hidden xl:flex flex-1 items-center justify-center gap-4 2xl:gap-5">
-          {/* Etusivu */}
           <Link to="/" className={navLinkClass(isHome)}>
             Etusivu
           </Link>
 
-          {/* Palvelut dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-          >
-            <button
-              className={`flex items-center gap-1 bg-transparent border-none cursor-pointer ${navLinkClass(isServices)}`}
-              onClick={() => setServicesOpen(!servicesOpen)}
-            >
-              Palvelut
-              <ChevronDown size={14} strokeWidth={1.5} className={`transition-transform duration-200 ${servicesOpen ? 'rotate-180' : ''}`} />
-            </button>
-            {servicesOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2 }}
-                className="absolute top-full left-0 pt-1 w-[240px]"
-              >
-                <div className="bg-[#264653] rounded-lg shadow-[0_8px_32px_rgba(0,0,0,0.28)] border border-white/10 py-2 overflow-hidden">
-                {getServiceDropdownItems(tStr).map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block px-4 py-2.5 font-inter text-[13px] text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors duration-200"
-                    onClick={() => setServicesOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                <div className="border-t border-white/10 mt-1 pt-1">
-                  <a
-                    href="#palvelut"
-                    className="block px-4 py-2.5 font-inter text-[12px] font-semibold uppercase tracking-[0.08em] text-white/80 hover:text-white transition-colors duration-200"
-                    onClick={() => setServicesOpen(false)}
-                  >
-                    {tStr('nav.allServices')} →
-                  </a>
-                </div>
-                </div>
-              </motion.div>
-            )}
-          </div>
+          <Link to="/#palvelut" onClick={handleSectionNav('palvelut')} className={navLinkClass(false)}>
+            Palvelut
+          </Link>
 
-          {/* Homepage demo nav additions: in-page anchors to existing homepage
-              sections + the real VSFysio corporate-visits page. Homepage only;
-              secondary pages keep the original ME chrome below. */}
-
-          {/* Hinnasto */}
-          <Link to="/hinnasto" className={navLinkClass(isPricing)}>
+          <Link to="/#hinnasto" onClick={handleSectionNav('hinnasto')} className={navLinkClass(false)}>
             Hinnasto
           </Link>
 
-          {/* Meistä */}
-          <Link to="/meista" className={navLinkClass(isAbout)}>
+          <Link to="/#tiimi" onClick={handleSectionNav('tiimi')} className={navLinkClass(false)}>
             {tStr('nav.about')}
           </Link>
 
@@ -167,25 +124,19 @@ export function Header() {
           )}
 
           {isHome && (
-            <Link to="/#arvostelut" className={navLinkClass(false)}>
+            <Link to="/#arvostelut" onClick={handleSectionNav('arvostelut')} className={navLinkClass(false)}>
               {tStr('nav.reviews')}
             </Link>
           )}
 
-          {/* Yhteystiedot */}
-          <Link to="/yhteystiedot" className={navLinkClass(isContact)}>
-            Yhteystiedot
+          <Link to="/#yhteystiedot" onClick={handleSectionNav('yhteystiedot')} className={navLinkClass(false)}>
+            {tStr('nav.contact')}
           </Link>
 
-          {/* Kauppa + extra links: hidden on the homepage demo nav, kept on
-              secondary pages where they were already part of the chrome. */}
+          {/* Kauppa + extra links: hidden on the homepage-only VSFysio demo; kept
+              only on non-homepage renders (e.g. 404) where no shop links are shown. */}
           {!isHome && (
             <>
-              <Link to="/verkkokauppa" className={`${navLinkClass(isShop)} flex items-center gap-1.5`}>
-                <ShoppingBag size={14} strokeWidth={1.5} />
-                {tStr('nav.shop')}{count > 0 ? ` · ${count}` : ''}
-              </Link>
-
               <span className="h-4 w-px bg-white/10" aria-hidden="true" />
 
               {navigationInfo.extraLinks.map((link) => {
@@ -313,7 +264,7 @@ export function Header() {
         >
           <Link to="/" onClick={() => setMobileOpen(false)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.home')}</Link>
 
-          {/* Mobile services dropdown */}
+          {/* Mobile services dropdown — links to real VSFysio service pages only. */}
           <div className="border-b border-[#E2E8F0]/[0.06]">
             <button
               onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
@@ -336,61 +287,60 @@ export function Header() {
                     {item.label}
                   </a>
                 ))}
-                <a href="#palvelut" onClick={() => setMobileOpen(false)} className="block py-2 font-inter text-[12px] font-semibold uppercase tracking-wider text-[#FFFFFF]/70">{tStr('nav.allServices')} →</a>
+                <Link to="/#palvelut" onClick={handleSectionNav('palvelut', () => setMobileOpen(false))} className="block py-2 font-inter text-[12px] font-semibold uppercase tracking-wider text-[#FFFFFF]/70">{tStr('nav.allServices')} →</Link>
               </div>
             )}
           </div>
 
-          <Link to="/hinnasto" onClick={() => setMobileOpen(false)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.pricing')}</Link>
-          <Link to="/meista" onClick={() => setMobileOpen(false)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.about')}</Link>
+          <Link to="/#hinnasto" onClick={handleSectionNav('hinnasto', () => setMobileOpen(false))} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.pricing')}</Link>
+          <Link to="/#tiimi" onClick={handleSectionNav('tiimi', () => setMobileOpen(false))} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.about')}</Link>
           {isHome && (
             <>
               <a href="https://www.vsfysio.fi/yrityskaynti/" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.corporate')}</a>
-              <Link to="/#arvostelut" onClick={() => setMobileOpen(false)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.reviews')}</Link>
+              <Link to="/#arvostelut" onClick={handleSectionNav('arvostelut', () => setMobileOpen(false))} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.reviews')}</Link>
             </>
           )}
-          <Link to="/yhteystiedot" onClick={() => setMobileOpen(false)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.contact')}</Link>
+          <Link to="/#yhteystiedot" onClick={handleSectionNav('yhteystiedot', () => setMobileOpen(false))} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.contact')}</Link>
           {/* Kauppa + extra links + language selector: hidden on homepage. */}
           {!isHome && (
-            <Link to="/verkkokauppa" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">
-              <ShoppingBag size={15} strokeWidth={1.5} />
-              {tStr('nav.webshop')}{count > 0 ? ` · ${count}` : ''}
-            </Link>
-          )}
+            <>
+              <Link to="/verkkokauppa" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">
+                <ShoppingBag size={15} strokeWidth={1.5} />
+                {tStr('nav.webshop')}{count > 0 ? ` · ${count}` : ''}
+              </Link>
 
-          {!isHome && navigationInfo.extraLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block font-inter text-[14px] text-[#FFFFFF]/60 py-3 border-b border-[#E2E8F0]/[0.06] last:border-0"
-            >
-              {tStr(`nav.${link.key}`)}
-            </Link>
-          ))}
+              {navigationInfo.extraLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block font-inter text-[14px] text-[#FFFFFF]/60 py-3 border-b border-[#E2E8F0]/[0.06] last:border-0"
+                >
+                  {tStr(`nav.${link.key}`)}
+                </Link>
+              ))}
 
-          {/* Mobile language selector */}
-          {!isHome && (
-          <div className="mt-4 pt-4 border-t border-[#E2E8F0]/[0.06] flex items-center justify-center gap-1">
-            <Globe size={14} strokeWidth={1.5} className="text-[#FFFFFF]/40 mr-1" />
-            {[
-              { code: 'fi' as const, label: 'Suomi' },
-              { code: 'en' as const, label: 'English' },
-              { code: 'sv' as const, label: 'Svenska' },
-            ].map((l) => (
-              <button
-                key={l.code}
-                onClick={() => setLang(l.code)}
-                className={`font-inter text-[13px] px-2.5 py-1.5 rounded transition-colors duration-200 bg-transparent border-none cursor-pointer ${
-                  l.code === lang
-                    ? 'text-[#FFFFFF] font-semibold'
-                    : 'text-[#FFFFFF]/40 hover:text-[#FFFFFF]/70'
-                }`}
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
+              <div className="mt-4 pt-4 border-t border-[#E2E8F0]/[0.06] flex items-center justify-center gap-1">
+                <Globe size={14} strokeWidth={1.5} className="text-[#FFFFFF]/40 mr-1" />
+                {[
+                  { code: 'fi' as const, label: 'Suomi' },
+                  { code: 'en' as const, label: 'English' },
+                  { code: 'sv' as const, label: 'Svenska' },
+                ].map((l) => (
+                  <button
+                    key={l.code}
+                    onClick={() => setLang(l.code)}
+                    className={`font-inter text-[13px] px-2.5 py-1.5 rounded transition-colors duration-200 bg-transparent border-none cursor-pointer ${
+                      l.code === lang
+                        ? 'text-[#FFFFFF] font-semibold'
+                        : 'text-[#FFFFFF]/40 hover:text-[#FFFFFF]/70'
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </>
           )}
 
           <div className="mt-3">

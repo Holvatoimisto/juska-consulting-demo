@@ -1,10 +1,27 @@
-import { Link } from 'react-router-dom';
+import type { MouseEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Mail, Instagram, Facebook } from 'lucide-react';
 import { useLang } from '@/contexts/LanguageContext';
 import { businessInfo, footerColumns, locationPhoneContacts } from '@/data/site';
 
 export function Footer() {
   const { tStr } = useLang();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  // In-page section links: scroll explicitly instead of relying on router
+  // hash handling, which is unreliable under HashRouter.
+  const handleSectionNav = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    if (pathname !== '/') {
+      navigate('/');
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 200);
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <footer id="yhteystiedot" className="bg-[#1E3A44] pt-14 md:pt-16 pb-10 md:pb-12 px-6 md:px-12">
@@ -49,7 +66,13 @@ export function Footer() {
                 {col.links.map((link) => (
                   <li key={link.label}>
                     {link.href.startsWith('/') ? (
-                      <Link to={link.href} className="font-inter text-[14px] text-[#94A3B8] hover:text-white transition-colors no-underline">{link.label}</Link>
+                      <Link
+                        to={link.href}
+                        onClick={link.href.startsWith('/#') ? handleSectionNav(link.href.slice(2)) : undefined}
+                        className="font-inter text-[14px] text-[#94A3B8] hover:text-white transition-colors no-underline"
+                      >
+                        {link.label}
+                      </Link>
                     ) : (
                       <a href={link.href} className="font-inter text-[14px] text-[#94A3B8] hover:text-white transition-colors no-underline">{link.label}</a>
                     )}

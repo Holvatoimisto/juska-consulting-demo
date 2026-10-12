@@ -8,7 +8,7 @@ export function NotFoundPage() {
   return (
     <div className="bg-[#F7F5F2] min-h-[100dvh]">
       <Helmet>
-        <title>Sivua ei löytynyt | ME massage</title>
+        <title>Sivua ei löytynyt | VSFysio</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <Header />
@@ -28,12 +28,6 @@ export function NotFoundPage() {
               className="inline-flex min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide bg-[#152238] text-white hover:bg-[#1E3A5F] transition-colors duration-300"
             >
               Takaisin etusivulle
-            </Link>
-            <Link
-              to="/palvelut"
-              className="inline-flex min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide text-[#152238] border border-[#152238]/30 hover:bg-[#152238]/5 transition-colors duration-300"
-            >
-              Katso palvelut
             </Link>
           </div>
         </div>

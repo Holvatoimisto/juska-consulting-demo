@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { translations, type Language } from '@/i18n/translations';
 
-const STORAGE_KEY = 'me-massage-lang';
+const STORAGE_KEY = 'vsfysio-lang';
 
 export function useLanguage() {
   const [lang, setLangState] = useState<Language>(() => {

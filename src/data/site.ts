@@ -71,9 +71,6 @@ export const navigationInfo = {
   // rendered white in the dark header via CSS invert filter).
   logo: '/assets/vsfysio-logo-round.png',
   backgroundColor: '#1E3A44',
-  extraLinks: [
-    { label: 'Asiakkaiden kokemuksia', href: '/asiakkaiden-kokemuksia', key: 'reviews' },
-    { label: 'Usein kysyttyä', href: '/usein-kysyttya', key: 'faq' },
-  ],
+  extraLinks: [] as Array<{ label: string; href: string; key: string }>,
   ctaButton: { label: 'Varaa aika', href: 'https://varaa.timma.fi/reservation/VSFysio' },
 };

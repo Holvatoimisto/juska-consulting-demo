@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -160,6 +159,10 @@ export function ChiropractorTemplate() {
             </a>
             <a
               href={templateData.hero.ctaSecondary.href}
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById('palvelut')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
               className="inline-flex min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide text-white border border-white/30 hover:bg-white/10 transition-colors duration-300"
             >
               {tStr('hero.exploreServices')}
@@ -394,14 +397,6 @@ export function ChiropractorTemplate() {
                   <p key={pi}>{para}</p>
                 ))}
               </div>
-
-              <Link
-                to="/meista"
-                className="group inline-flex items-center gap-1.5 font-inter text-[14px] font-medium text-white/70 hover:text-white transition-colors duration-300"
-              >
-                {tStr('team.readMore')}
-                <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Link>
             </div>
           </div>
         </div>
