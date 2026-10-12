@@ -7,11 +7,13 @@ import { useCart } from '@/contexts/CartContext';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { businessInfo, navigationInfo } from '@/data/site';
 
+// VSFysio service labels, visual-only presentation (homepage-only demo: no
+// navigation targets).
 const getServiceDropdownItems = (tStr: (p: string) => string) => [
-  { label: tStr('services.primary.classic.title'), href: 'https://www.vsfysio.fi/palvelut/fysioterapia-helsinki/' },
-  { label: tStr('services.primary.hotStone.title'), href: 'https://www.vsfysio.fi/palvelut/urheiluhieronta-helsinki/' },
-  { label: tStr('services.jaw'), href: 'https://www.vsfysio.fi/palvelut/purentalihasten-hieronta-helsinki/' },
-  { label: 'TMD-fysioterapia', href: 'https://www.vsfysio.fi/palvelut/purentaelimiston-toimintahairioiden-fysioterapia/' },
+  tStr('services.primary.classic.title'),
+  tStr('services.primary.hotStone.title'),
+  tStr('services.jaw'),
+  'TMD-fysioterapia',
 ];
 
 export function Header() {
@@ -21,6 +23,7 @@ export function Header() {
   const langRef = useRef<HTMLDivElement>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useClickOutside(langRef, () => setLangOpen(false));
@@ -100,9 +103,49 @@ export function Header() {
             Etusivu
           </Link>
 
-          <Link to="/#palvelut" onClick={handleSectionNav('palvelut')} className={navLinkClass(false)}>
-            Palvelut
-          </Link>
+          {/* Palvelut dropdown — visual only: the trigger never navigates and
+              the service entries are non-clickable labels. */}
+          <div
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={servicesOpen}
+              className={`flex items-center gap-1 bg-transparent border-none cursor-pointer ${navLinkClass(false)}`}
+              onClick={() => setServicesOpen(!servicesOpen)}
+              onFocus={() => setServicesOpen(true)}
+            >
+              Palvelut
+              <ChevronDown size={14} strokeWidth={1.5} className={`transition-transform duration-200 ${servicesOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {servicesOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                className="absolute top-full left-0 pt-1 w-[240px]"
+              >
+                <div className="bg-[#264653] rounded-lg shadow-[0_8px_32px_rgba(0,0,0,0.28)] border border-white/10 py-2 overflow-hidden">
+                {getServiceDropdownItems(tStr).map((label) => (
+                  <span
+                    key={label}
+                    className="block px-4 py-2.5 font-inter text-[13px] text-white/80"
+                  >
+                    {label}
+                  </span>
+                ))}
+                <div className="border-t border-white/10 mt-1 pt-1">
+                  <span className="block px-4 py-2.5 font-inter text-[12px] font-semibold uppercase tracking-[0.08em] text-white/80">
+                    {tStr('nav.allServices')} →
+                  </span>
+                </div>
+                </div>
+              </motion.div>
+            )}
+          </div>
 
           <Link to="/#hinnasto" onClick={handleSectionNav('hinnasto')} className={navLinkClass(false)}>
             Hinnasto
@@ -264,10 +307,11 @@ export function Header() {
         >
           <Link to="/" onClick={() => setMobileOpen(false)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 py-3 border-b border-[#E2E8F0]/[0.06]">{tStr('nav.home')}</Link>
 
-          {/* Mobile services dropdown — links to real VSFysio service pages only. */}
+          {/* Mobile services dropdown — visual only, entries are non-clickable. */}
           <div className="border-b border-[#E2E8F0]/[0.06]">
             <button
               onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+              aria-expanded={mobileServicesOpen}
               className="w-full flex items-center justify-between py-3 font-inter text-[14px] font-semibold uppercase tracking-wider text-[#FFFFFF]/90 bg-transparent border-none cursor-pointer"
             >
               <span>{tStr('nav.services')}</span>
@@ -275,19 +319,15 @@ export function Header() {
             </button>
             {mobileServicesOpen && (
               <div className="pb-3 pl-3">
-                {getServiceDropdownItems(tStr).map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block py-2 font-inter text-[13px] text-[#FFFFFF]/70 hover:text-[#E2E8F0] transition-colors"
-                    onClick={() => setMobileOpen(false)}
+                {getServiceDropdownItems(tStr).map((label) => (
+                  <span
+                    key={label}
+                    className="block py-2 font-inter text-[13px] text-[#FFFFFF]/70"
                   >
-                    {item.label}
-                  </a>
+                    {label}
+                  </span>
                 ))}
-                <Link to="/#palvelut" onClick={handleSectionNav('palvelut', () => setMobileOpen(false))} className="block py-2 font-inter text-[12px] font-semibold uppercase tracking-wider text-[#FFFFFF]/70">{tStr('nav.allServices')} →</Link>
+                <span className="block py-2 font-inter text-[12px] font-semibold uppercase tracking-wider text-[#FFFFFF]/70">{tStr('nav.allServices')} →</span>
               </div>
             )}
           </div>
