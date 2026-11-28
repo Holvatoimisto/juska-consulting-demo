@@ -13,7 +13,7 @@
  * gives the button its base color — no separate opaque navy rectangle.
  */
 export const bookingGlassOnDarkClasses =
-  'bg-[#1E3A44]/55 backdrop-blur-md text-white border border-white/20 shadow-[0_8px_28px_rgba(0,0,0,0.25)] hover:bg-[#1E3A44]/75 transition-colors duration-300';
+  'bg-[#27303E]/55 backdrop-blur-md text-white border border-white/20 shadow-[0_8px_28px_rgba(0,0,0,0.25)] hover:bg-[#344963]/75 transition-colors duration-300';
 
 /**
  * For light surfaces (white/off-white sections, pricing, contact cards,

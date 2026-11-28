@@ -1,120 +1,76 @@
 import { useState } from 'react';
-import { useLang } from '@/contexts/LanguageContext';
-import { ScrollReveal } from '@/components/ScrollReveal';
-import { pricingTabs, pricingTabGroups } from '@/data/pricing';
-import { businessInfo } from '@/data/site';
+import { motion } from 'framer-motion';
 
-/**
- * Interactive pricing explorer shared by the homepage pricing section and
- * the dedicated Hinnasto page. Data comes from src/data/pricing.ts; labels
- * and descriptions from the `pricing.tabs` translations.
- */
-export function PricingExplorer() {
-  const { tStr } = useLang();
-  const [activePricingTab, setActivePricingTab] = useState(0);
-  // Selected price per pricing tab; preselect the popular item of each tab.
-  const [selectedPrices, setSelectedPrices] = useState<Record<number, number>>(() => {
-    const initial: Record<number, number> = {};
-    pricingTabs.forEach((tab, i) => {
-      const idx = tab.items.findIndex((item) => item.popular);
-      initial[i] = idx >= 0 ? idx : 0;
-    });
-    return initial;
-  });
+interface ProcessExplorerProps {
+  active?: number;
+  onChange?: (index: number) => void;
+}
 
-  const activeTab = pricingTabs[activePricingTab];
+const processes = [
+  {
+    label: 'Toimiva visio',
+    title: 'Toimiva visio',
+    description: 'Toimiva visio auttaa organisaatiota löytämään yhteisen suunnan muuttuvassa toimintaympäristössä.',
+    stages: ['Nykytilakartoitus', 'Määritys', 'Näkökulmien valinta', 'Strategisten tavoitteiden valinta'],
+  },
+  {
+    label: 'Ketterä johtoryhmä',
+    title: 'Ketterä johtoryhmä',
+    description: 'Ketterä johtoryhmä on yhtenäinen, innostava ja tuloksia aikaansaava menestyksen mahdollistaja.',
+    stages: ['Määritys', 'Keskeiset ketterän toiminnan kohtaamispisteet', 'Minä ketterä johtaja', 'Ketterä johtoryhmä', 'Auditointi'],
+  },
+  {
+    label: 'Tuloksekas yhteistyö',
+    title: 'Toimiva ja tuloksekas yhteistyö',
+    description: 'Organisaatiokulttuurin kehittäminen haluttuun suuntaan tai vallitsevan kulttuurin vahvistaminen.',
+    stages: ['Kulttuurimme nyt', 'Tulevaisuuden visio ja mitä se meiltä edellyttää', 'Toimiva ja tuloksekas yhteistyö, mitä se on ja mitä se minulle merkitsee', 'Yhdessä tekemisen ilo'],
+  },
+  {
+    label: 'Palvelumuotoilu',
+    title: 'Palvelumuotoilu',
+    description: 'Tunnetta ja asiakaskokemusta korostava palvelumuotoilu auttaa muotoilemaan palvelut entistä myyvempään ja helpommin ostettavaan muotoon.',
+    stages: ['Asiakasymmärrys', 'Kontaktipisteiden määritys', 'Palvelutuokioiden määritys', 'Palvelupolkujen määritys'],
+  },
+];
+
+export function PricingExplorer({ active: controlledActive, onChange }: ProcessExplorerProps) {
+  const [internalActive, setInternalActive] = useState(0);
+  const active = controlledActive ?? internalActive;
+  const setActive = onChange ?? setInternalActive;
+  const process = processes[active];
 
   return (
     <div>
-      {/* Tab selector */}
-      <ScrollReveal delay={0.1}>
-        <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-3 mb-8">
-          {pricingTabGroups.map((group, gi) => (
-            <div key={gi} className="flex flex-col gap-2">
-              {group.map((key) => {
-                const i = pricingTabs.findIndex((t) => t.key === key);
-                return (
-                  <button
-                    key={key}
-                    onClick={() => setActivePricingTab(i)}
-                    className={`px-4 py-2.5 rounded-lg font-inter text-[13px] font-medium tracking-wide text-center transition-all duration-200 cursor-pointer border ${
-                      i === activePricingTab
-                        ? 'bg-[#1E3A44] text-white border-[#1E3A44] shadow-sm'
-                        : 'bg-transparent text-[#1E3A44] border-[#1E3A44]/20 hover:bg-[#1E3A44]/5'
-                    }`}
-                  >
-                    {tStr(`pricing.tabs.${key}.label`)}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </ScrollReveal>
-
-      {/* Active tab content */}
-      <ScrollReveal delay={0.15}>
-        <div className="mb-8">
-          <p className="font-inter text-[13px] text-[#5A6A7A] mb-4">{tStr(`pricing.tabs.${activeTab.key}.description`)}</p>
-          <div className="flex flex-col gap-2.5">
-            {activeTab.items.map((item, ii) => {
-              const isSelected = selectedPrices[activePricingTab] === ii;
-              const isPopular = !!item.popular;
-              return (
-                <button
-                  key={ii}
-                  onClick={() => setSelectedPrices({ ...selectedPrices, [activePricingTab]: ii })}
-                  aria-pressed={isSelected}
-                  className={`relative flex justify-between items-baseline rounded-lg px-4 md:px-5 py-4 text-left border transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#1E3A44] border-[#1E3A44] shadow-[0_8px_24px_rgba(30,58,68,0.25)]'
-                      : 'bg-transparent border-[#E2E8F0] hover:border-[#1E3A44]/30 hover:bg-[#1E3A44]/5'
-                  }`}
-                >
-                  {isPopular && (
-                    <span className={`absolute -top-2.5 left-4 px-2.5 py-[3px] rounded-full font-inter text-[10px] font-semibold uppercase tracking-[0.1em] ${
-                      isSelected ? 'bg-white text-[#1E3A44]' : 'bg-[#1E3A44] text-white'
-                    }`}>
-                      {tStr('pricing.popular')}
-                    </span>
-                  )}
-                  <span className="flex items-baseline gap-2">
-                    <span className={`font-inter text-[15px] font-medium ${isSelected ? 'text-white' : 'text-[#1E3A44]'}`}>{item.duration}</span>
-                    {item.discount && (
-                      <span className={`font-inter text-[12px] ${isSelected ? 'text-white/50' : 'text-[#5A6A7A]/60'}`}>
-                        ({item.discount})
-                      </span>
-                    )}
-                  </span>
-                  <span className="flex items-baseline gap-1">
-                    <span className={`font-cormorant text-[22px] font-semibold ${isSelected ? 'text-white' : 'text-[#1E3A44]'}`}>{item.price}</span>
-                    <span className={`font-inter text-[13px] ${isSelected ? 'text-white/60' : 'text-[#5A6A7A]/60'}`}>&euro;</span>
-                    {item.normalPrice && (
-                      <span className={`font-inter text-[12px] ml-1 ${isSelected ? 'text-white/50' : 'text-[#5A6A7A]/60'}`}>
-                        ({tStr('pricing.normalPrice')} {item.normalPrice} &euro;)
-                      </span>
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* CTAs */}
-      <ScrollReveal delay={0.2}>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={businessInfo.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide whitespace-nowrap bg-[#1E3A44] text-white border border-transparent shadow-[0_8px_28px_rgba(0,0,0,0.22)] hover:bg-[#264653] transition-colors duration-300 cursor-pointer"
+      <div role="tablist" aria-label="Konsultoinnin toimintamallit" className="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 mb-10 md:mb-12">
+        {processes.map((item, index) => (
+          <button
+            key={item.label}
+            type="button"
+            role="tab"
+            aria-selected={active === index}
+            onClick={() => setActive(index)}
+            className={`min-h-[48px] px-3 md:px-4 py-2.5 rounded-lg font-inter text-[12px] md:text-[13px] font-medium leading-[1.4] text-center transition-all duration-300 cursor-pointer border ${index === active ? 'bg-[#344963] text-white border-[#344963] shadow-sm' : 'bg-transparent text-[#344963] border-[#344963]/20 hover:bg-[#344963]/5'}`}
           >
-            {tStr('pricing.bookNow')}
-          </a>
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <motion.div key={active} role="tabpanel" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }} className="grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr] gap-8 md:gap-14 items-start">
+        <div>
+          <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-3">Toimintamalli {String(active + 1).padStart(2, '0')}</p>
+          <h3 className="font-cormorant text-[27px] md:text-[32px] text-[#27303E] leading-[1.2] mb-5">{process.title}</h3>
+          <p className="font-inter text-[14px] text-[#5A6A7A] leading-[1.8]">{process.description}</p>
         </div>
-      </ScrollReveal>
+        <ol>
+          {process.stages.map((stage, index) => (
+            <li key={stage} className="relative flex gap-5 md:gap-6 pb-6 last:pb-0">
+              {index < process.stages.length - 1 && <span className="absolute left-[17px] top-[36px] bottom-0 w-px bg-[#AAB3BF]/45" aria-hidden="true" />}
+              <span className="relative shrink-0 w-[36px] h-[36px] rounded-full border border-[#AAB3BF]/60 bg-white flex items-center justify-center font-inter text-[11px] font-medium text-[#344963]">{String(index + 1).padStart(2, '0')}</span>
+              <span className="pt-[6px] font-inter text-[14px] md:text-[15px] text-[#27303E] leading-[1.55]">{stage}</span>
+            </li>
+          ))}
+        </ol>
+      </motion.div>
     </div>
   );
 }
