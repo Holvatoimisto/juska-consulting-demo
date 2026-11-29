@@ -1,16 +1,39 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Mail, Phone } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { PricingExplorer } from '@/components/PricingExplorer';
 import { ContactModal } from '@/components/ContactModal';
 
 const services = [
-  { title: 'Toimiva visio', description: 'Yhteinen näkemys tulevaisuudesta ja organisaation strategisesta suunnasta.' },
-  { title: 'Ketterä johtoryhmä', description: 'Yhtenäinen, innostava ja tuloksia aikaansaava johtoryhmä.' },
-  { title: 'Toimiva ja tuloksekas yhteistyö', description: 'Organisaatiokulttuurin kehittäminen ja yhteisen tekemisen vahvistaminen.' },
-  { title: 'Palvelumuotoilu', description: 'Tunnetta ja asiakaskokemusta korostavat, helpommin ostettavat palvelut.' },
+  {
+    name: 'Toimiva visio',
+    headline: 'Kun organisaatiosi tarvitsee yhteisen suunnan.',
+    description: 'Autamme yritysten johtoa muodostamaan yhteisen näkemyksen tulevaisuudesta ja määrittämään strategiset tavoitteet, jotka ohjaavat organisaation toimintaa muuttuvassa toimintaympäristössä.',
+    audience: 'Ylimmälle johdolle ja johtoryhmille',
+    stages: ['Nykytilakartoitus', 'Määritys', 'Näkökulmien valinta', 'Strategisten tavoitteiden valinta'],
+  },
+  {
+    name: 'Ketterä johtoryhmä',
+    headline: 'Kun johtoryhmäsi pitää toimia yhtenäisemmin.',
+    description: 'Kehitämme johtoryhmän kykyä toimia yhtenäisesti, johtaa muutosta ja saada aikaan tuloksia. Työskentelyssä huomioidaan sekä yksittäisen johtajan että koko johtoryhmän toiminta.',
+    audience: 'Johtoryhmille ja keskijohdolle',
+    stages: ['Määritys', 'Keskeiset ketterän toiminnan kohtaamispisteet', 'Minä ketterä johtaja', 'Ketterä johtoryhmä', 'Auditointi'],
+  },
+  {
+    name: 'Toimiva ja tuloksekas yhteistyö',
+    headline: 'Kun haluat vahvistaa organisaatiosi kulttuuria ja yhteistyötä.',
+    description: 'Autamme tunnistamaan organisaation nykyisen kulttuurin ja kehittämään sitä suuntaan, joka tukee yhteisiä tavoitteita, tuloksellista yhteistyötä ja yhdessä tekemisen iloa.',
+    audience: 'Johdolle, tiimeille ja asiantuntijoille',
+    stages: ['Kulttuurimme nyt', 'Tulevaisuuden visio ja mitä se meiltä edellyttää', 'Toimiva ja tuloksekas yhteistyö, mitä se on ja mitä se minulle merkitsee', 'Yhdessä tekemisen ilo'],
+  },
+  {
+    name: 'Palvelumuotoilu',
+    headline: 'Kun haluat tehdä palveluistasi helpommin ostettavia.',
+    description: 'Kehitämme palveluita asiakasymmärryksen, tunteen ja asiakaskokemuksen pohjalta. Tarkastelemme palvelupolkua ja sen eri kohtaamispisteitä asiakkaan näkökulmasta.',
+    audience: 'Yrityksille ja palveluiden kehittämisestä vastaaville',
+    stages: ['Asiakasymmärrys', 'Kontaktipisteiden määritys', 'Palvelutuokioiden määritys', 'Palvelupolkujen määritys'],
+  },
 ];
 
 const reviews = [
@@ -32,13 +55,9 @@ function ScrollReveal({ children, delay = 0, className = '' }: { children: React
 
 export function ChiropractorTemplate() {
   const [contactOpen, setContactOpen] = useState(false);
-  const [activeProcess, setActiveProcess] = useState(0);
+  const [openService, setOpenService] = useState<number | null>(null);
   const [reviewIndex, setReviewIndex] = useState(0);
   const openContact = () => setContactOpen(true);
-  const selectService = (index: number) => {
-    setActiveProcess(index);
-    document.getElementById('toimintamallit')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
   const visibleReviews = [0, 1, 2].map((offset) => reviews[(reviewIndex + offset) % reviews.length]);
 
   return (
@@ -97,39 +116,80 @@ export function ChiropractorTemplate() {
       </section>
 
       <section id="palvelut" className="bg-[linear-gradient(to_bottom,#F6F4F1_0%,#FFFFFF_140px)] pt-16 md:pt-20 pb-16 md:pb-24 px-6 md:px-12 scroll-mt-[60px]">
-        <div className="max-w-[1000px] mx-auto">
+        <div className="max-w-[1100px] mx-auto">
           <ScrollReveal>
-            <div className="max-w-[620px] mb-12 md:mb-16">
+            <div className="max-w-[680px] mb-12 md:mb-16">
               <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-5">Asiantuntijapalvelut</p>
-              <h2 className="font-cormorant text-[32px] md:text-[40px] text-[#27303E] leading-[1.2] mb-6">Tukea organisaatiosi kehittämiseen.</h2>
-              <p className="font-inter text-[14px] text-[#5A6A7A] leading-[1.8] max-w-[540px]">Jokainen organisaatio ja muutostilanne on erilainen. Konsultoinnin lähtökohtana ovat sinun tavoitteesi ja organisaatiosi tarpeet.</p>
+              <h2 className="font-cormorant text-[32px] md:text-[40px] text-[#27303E] leading-[1.2] mb-6">Tukea organisaatiosi ratkaiseviin kehitysvaiheisiin.</h2>
+              <p className="font-inter text-[14px] md:text-[15px] text-[#5A6A7A] leading-[1.8] max-w-[570px]">Jokainen organisaatio ja muutostilanne on erilainen. Löydämme tilanteeseesi ja tavoitteisiisi sopivan lähestymistavan.</p>
             </div>
           </ScrollReveal>
           <div className="border-t border-[#DDE1E6]">
-            {services.map((service, index) => (
-              <ScrollReveal key={service.title} delay={index * 0.06}>
-                <button type="button" onClick={() => selectService(index)} className="group w-full grid grid-cols-[32px_1fr_24px] md:grid-cols-[52px_minmax(230px,0.9fr)_1fr_28px] items-center gap-x-3 md:gap-x-8 text-left py-7 md:py-8 border-b border-[#DDE1E6] bg-transparent border-x-0 border-t-0 cursor-pointer">
-                  <span className="font-inter text-[11px] font-medium tracking-[0.08em] text-[#7D8998]">{String(index + 1).padStart(2, '0')}</span>
-                  <h3 className="font-cormorant text-[24px] md:text-[30px] text-[#27303E] leading-[1.2] group-hover:text-[#344963] transition-colors duration-300">{service.title}</h3>
-                  <p className="col-start-2 col-end-4 md:col-start-3 md:col-end-4 font-inter text-[13px] md:text-[15px] text-[#5A6A7A] leading-[1.7] mt-2 md:mt-0 max-w-[410px]">{service.description}</p>
-                  <ArrowRight size={19} strokeWidth={1.4} className="col-start-3 row-start-1 md:col-start-4 text-[#7D8998] group-hover:text-[#344963] group-hover:translate-x-1 transition-all duration-300" aria-hidden="true" />
-                </button>
-              </ScrollReveal>
-            ))}
+            {services.map((service, index) => {
+              const isOpen = openService === index;
+              const buttonId = `service-${index}-button`;
+              const panelId = `service-${index}-methodology`;
+              return (
+                <ScrollReveal key={service.name} delay={index * 0.06}>
+                  <article className="grid grid-cols-[36px_1fr] md:grid-cols-[52px_minmax(0,1.05fr)_minmax(320px,0.95fr)] gap-x-3 md:gap-x-8 border-b border-[#DDE1E6] py-8 md:py-10">
+                    <span className="pt-1 font-inter text-[11px] font-medium tracking-[0.08em] text-[#7D8998]">{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-3">{service.name}</p>
+                      <h3 className="font-cormorant text-[27px] md:text-[32px] text-[#27303E] leading-[1.18] max-w-[470px]">{service.headline}</h3>
+                    </div>
+                    <div className="col-start-2 md:col-start-3 mt-5 md:mt-1">
+                      <p className="font-inter text-[14px] md:text-[15px] text-[#5A6A7A] leading-[1.75] max-w-[440px]">{service.description}</p>
+                      <div className="mt-5 mb-5">
+                        <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-1.5">Kenelle</p>
+                        <p className="font-inter text-[13px] text-[#344963] leading-[1.6]">{service.audience}</p>
+                      </div>
+                      <button
+                        id={buttonId}
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenService(isOpen ? null : index)}
+                        className="group inline-flex items-center gap-2 bg-transparent border-none p-0 font-inter text-[13px] font-semibold text-[#344963] underline underline-offset-4 decoration-[#344963]/25 hover:decoration-[#344963]/70 transition-colors duration-300 cursor-pointer"
+                      >
+                        Tutustu toimintamalliin
+                        <ArrowRight size={14} strokeWidth={1.5} className={`transition-transform duration-300 ${isOpen ? 'rotate-90' : 'group-hover:translate-x-0.5'}`} aria-hidden="true" />
+                      </button>
+                    </div>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={buttonId}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: 'easeOut' }}
+                          className="col-start-2 md:col-start-2 md:col-end-4 overflow-hidden"
+                        >
+                          <div className="grid grid-cols-1 md:grid-cols-[0.75fr_1.25fr] gap-6 md:gap-12 border-t border-[#DDE1E6] mt-8 pt-7 md:pt-8">
+                            <div>
+                              <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-2">Toimintamalli</p>
+                              <p className="font-cormorant text-[23px] text-[#27303E] leading-[1.25]">{service.name}</p>
+                            </div>
+                            <ol>
+                              {service.stages.map((stage, stageIndex) => (
+                                <li key={stage} className="relative flex gap-5 md:gap-6 pb-5 last:pb-0">
+                                  {stageIndex < service.stages.length - 1 && <span className="absolute left-[17px] top-[36px] bottom-0 w-px bg-[#AAB3BF]/45" aria-hidden="true" />}
+                                  <span className="relative shrink-0 w-[36px] h-[36px] rounded-full border border-[#AAB3BF]/60 bg-white flex items-center justify-center font-inter text-[11px] font-medium text-[#344963]">{String(stageIndex + 1).padStart(2, '0')}</span>
+                                  <span className="pt-[6px] font-inter text-[14px] md:text-[15px] text-[#27303E] leading-[1.55]">{stage}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </article>
+                </ScrollReveal>
+              );
+            })}
           </div>
-        </div>
-      </section>
-
-      <section id="toimintamallit" className="bg-white pb-20 md:pb-24 pt-4 md:pt-6 px-6 md:px-12 scroll-mt-[68px]">
-        <div className="max-w-[1000px] mx-auto">
-          <ScrollReveal>
-            <div className="text-center mb-10 md:mb-12 max-w-[600px] mx-auto">
-              <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-5">Toimintamallimme</p>
-              <h2 className="font-cormorant text-[30px] md:text-[36px] text-[#27303E] leading-[1.25] mb-5">Visiosta käytännön toteutukseen.</h2>
-              <p className="font-inter text-[14px] text-[#5A6A7A] leading-[1.75]">Tutustu konsultoinnin eri osa-alueiden toimintamalleihin.</p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}><PricingExplorer active={activeProcess} onChange={setActiveProcess} /></ScrollReveal>
         </div>
       </section>
 

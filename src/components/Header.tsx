@@ -5,7 +5,6 @@ import { Menu, X } from 'lucide-react';
 const links = [
   { label: 'Etusivu', id: 'etusivu' },
   { label: 'Palvelut', id: 'palvelut' },
-  { label: 'Toimintamallit', id: 'toimintamallit' },
   { label: 'Osaaminen', id: 'osaaminen' },
   { label: 'Yhteystiedot', id: 'yhteystiedot' },
 ];

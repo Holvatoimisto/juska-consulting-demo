@@ -3,7 +3,6 @@ import { Mail, Phone } from 'lucide-react';
 const links = [
   { label: 'Etusivu', id: 'etusivu' },
   { label: 'Palvelut', id: 'palvelut' },
-  { label: 'Toimintamallit', id: 'toimintamallit' },
   { label: 'Osaaminen ja kokemus', id: 'osaaminen' },
   { label: 'Interim management', id: 'interim' },
 ];
