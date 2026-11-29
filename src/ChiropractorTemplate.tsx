@@ -140,14 +140,14 @@ export function ChiropractorTemplate() {
               const reversed = index % 2 === 1;
               return (
                 <ScrollReveal key={service.name} delay={index * 0.06}>
-                  <article className={`grid grid-cols-1 ${reversed ? 'md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]' : 'md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]'} gap-y-8 md:gap-y-0 md:gap-x-12 lg:gap-x-16 border-b border-[#DDE1E6] py-10 md:py-12`}>
+                  <article className={`grid grid-cols-1 ${reversed ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1.22fr)]' : 'md:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]'} gap-y-8 md:gap-y-0 md:gap-x-12 lg:gap-x-16 border-b border-[#DDE1E6] py-12 md:py-[60px]`}>
                     <div className={`self-center ${reversed ? 'md:col-start-2' : 'md:col-start-1'}`}>
                       <p className="flex items-baseline gap-3 font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-3">
                         <span>{String(index + 1).padStart(2, '0')}</span>
                         <span aria-hidden="true">/</span>
                         <span>{service.name}</span>
                       </p>
-                      <h3 className="font-cormorant text-[29px] md:text-[34px] text-[#27303E] leading-[1.18] max-w-[480px] text-balance">{service.headline}</h3>
+                      <h3 className="font-cormorant text-[29px] md:text-[34px] text-[#27303E] leading-[1.18] max-w-[600px] text-balance">{service.headline}</h3>
                       <p className="font-inter text-[14px] md:text-[15px] text-[#5A6A7A] leading-[1.75] max-w-[470px] mt-4">{service.description}</p>
                       <div className="mt-5">
                         <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-1.5">Kenelle</p>
