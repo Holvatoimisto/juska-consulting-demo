@@ -59,7 +59,7 @@ export function PricingExplorer({ active: controlledActive, onChange }: ProcessE
         <div>
           <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-3">Toimintamalli {String(active + 1).padStart(2, '0')}</p>
           <h3 className="font-cormorant text-[27px] md:text-[32px] text-[#27303E] leading-[1.2] mb-5">{process.title}</h3>
-          <p className="font-inter text-[14px] text-[#5A6A7A] leading-[1.8]">{process.description}</p>
+          <p className="font-inter text-[14px] md:text-[15px] text-[#5A6A7A] leading-[1.8]">{process.description}</p>
         </div>
         <ol>
           {process.stages.map((stage, index) => (

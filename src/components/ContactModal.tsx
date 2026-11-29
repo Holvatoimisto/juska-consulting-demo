@@ -51,8 +51,13 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               <X size={20} strokeWidth={1.5} />
             </button>
             <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-4">Aloitetaan keskustelu</p>
-            <h2 id="contact-title" className="font-cormorant text-[32px] md:text-[38px] text-[#27303E] leading-[1.15] mb-4">Jätä soittopyyntö</h2>
-            <p className="font-inter text-[13px] text-[#5A6A7A] leading-[1.7] mb-7">Tämä on esittelylomake. Tietoja ei lähetetä eikä tallenneta.</p>
+            <h2 id="contact-title" className="font-cormorant text-[32px] md:text-[38px] text-[#27303E] leading-[1.15] mb-4">Ota yhteyttä</h2>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-2 mb-7 font-inter text-[13px] text-[#344963]">
+              <a href="tel:+358405632880" className="hover:text-[#27303E] underline underline-offset-4 decoration-[#344963]/25">+358 40 563 2880</a>
+              <a href="mailto:jaana@juskaconsulting.fi" className="hover:text-[#27303E] underline underline-offset-4 decoration-[#344963]/25 break-all">jaana@juskaconsulting.fi</a>
+            </div>
+            <h3 className="font-cormorant text-[24px] text-[#27303E] leading-[1.2] mb-3">Jätä soittopyyntö</h3>
+            <p className="font-inter text-[13px] text-[#5A6A7A] leading-[1.7] mb-6">Tämä on esittelylomake. Tietoja ei lähetetä eikä tallenneta.</p>
             <form onSubmit={(event) => event.preventDefault()}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
                 {[
@@ -71,7 +76,6 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 Lähetä soittopyyntö
               </button>
             </form>
-            <p className="font-inter text-[12px] text-[#5A6A7A] leading-[1.7] mt-5 text-center">Voit ottaa yhteyttä suoraan sähköpostitse tai puhelimitse.</p>
           </motion.div>
         </motion.div>
       )}
