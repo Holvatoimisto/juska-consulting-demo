@@ -10,6 +10,7 @@ const services = [
     name: 'Toimiva visio',
     slug: 'toimiva-visio',
     image: '/assets/service-visio.png',
+    imageWidth: 585,
     headline: 'Kun organisaatiosi tarvitsee yhteisen suunnan.',
     description: 'Autamme yritysten johtoa muodostamaan yhteisen näkemyksen tulevaisuudesta ja määrittämään strategiset tavoitteet, jotka ohjaavat organisaation toimintaa muuttuvassa toimintaympäristössä.',
     audience: 'Ylimmälle johdolle ja johtoryhmille',
@@ -19,6 +20,7 @@ const services = [
     name: 'Ketterä johtoryhmä',
     slug: 'kettera-johtoryhma',
     image: '/assets/service-kettera-johtoryhma.png',
+    imageWidth: 576,
     headline: 'Kun johtoryhmäsi tarvitsee yhteisen suunnan ja kykyä johtaa muutosta.',
     description: 'Kehitämme johtoryhmän kykyä toimia yhtenäisesti, johtaa muutosta ja saada aikaan tuloksia. Työskentelyssä huomioidaan sekä yksittäisen johtajan että koko johtoryhmän toiminta.',
     audience: 'Johtoryhmille ja keskijohdolle',
@@ -28,6 +30,7 @@ const services = [
     name: 'Toimiva ja tuloksekas yhteistyö',
     slug: 'toimiva-ja-tuloksekas-yhteistyo',
     image: '/assets/service-yhteistyo.png',
+    imageWidth: 576,
     headline: 'Kun haluat vahvistaa organisaatiosi kulttuuria ja yhteistyötä.',
     description: 'Autamme tunnistamaan organisaation nykyisen kulttuurin ja kehittämään sitä suuntaan, joka tukee yhteisiä tavoitteita, tuloksellista yhteistyötä ja yhdessä tekemisen iloa.',
     audience: 'Johdolle, tiimeille ja asiantuntijoille',
@@ -37,6 +40,7 @@ const services = [
     name: 'Palvelumuotoilu',
     slug: 'palvelumuotoilu',
     image: '/assets/service-palvelumuotoilu.png',
+    imageWidth: 576,
     headline: 'Kun haluat tehdä palveluistasi helpommin ostettavia.',
     description: 'Kehitämme palveluita asiakasymmärryksen, tunteen ja asiakaskokemuksen pohjalta. Tarkastelemme palvelupolkua ja sen eri kohtaamispisteitä asiakkaan näkökulmasta.',
     audience: 'Yrityksille ja palveluiden kehittämisestä vastaaville',
@@ -136,13 +140,16 @@ export function ChiropractorTemplate() {
               const reversed = index % 2 === 1;
               return (
                 <ScrollReveal key={service.name} delay={index * 0.06}>
-                  <article className="grid grid-cols-[36px_1fr] md:grid-cols-[44px_minmax(0,1fr)_minmax(0,1fr)] gap-x-3 md:gap-x-10 lg:gap-x-14 border-b border-[#DDE1E6] py-12 md:py-16">
-                    <span className="pt-1 font-inter text-[11px] font-medium tracking-[0.08em] text-[#7D8998]">{String(index + 1).padStart(2, '0')}</span>
-                    <div className={`col-start-2 ${reversed ? 'md:col-start-3' : 'md:col-start-2'}`}>
-                      <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-3">{service.name}</p>
-                      <h3 className="font-cormorant text-[29px] md:text-[34px] text-[#27303E] leading-[1.18] max-w-[480px]">{service.headline}</h3>
-                      <p className="font-inter text-[14px] md:text-[15px] text-[#5A6A7A] leading-[1.75] max-w-[470px] mt-5">{service.description}</p>
-                      <div className="mt-6">
+                  <article className={`grid grid-cols-1 ${reversed ? 'md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]' : 'md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]'} gap-y-8 md:gap-y-0 md:gap-x-12 lg:gap-x-16 border-b border-[#DDE1E6] py-10 md:py-12`}>
+                    <div className={`self-center ${reversed ? 'md:col-start-2' : 'md:col-start-1'}`}>
+                      <p className="flex items-baseline gap-3 font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-3">
+                        <span>{String(index + 1).padStart(2, '0')}</span>
+                        <span aria-hidden="true">/</span>
+                        <span>{service.name}</span>
+                      </p>
+                      <h3 className="font-cormorant text-[29px] md:text-[34px] text-[#27303E] leading-[1.18] max-w-[480px] text-balance">{service.headline}</h3>
+                      <p className="font-inter text-[14px] md:text-[15px] text-[#5A6A7A] leading-[1.75] max-w-[470px] mt-4">{service.description}</p>
+                      <div className="mt-5">
                         <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D8998] mb-1.5">Kenelle</p>
                         <p className="font-inter text-[13px] text-[#344963] leading-[1.6]">{service.audience}</p>
                       </div>
@@ -151,14 +158,14 @@ export function ChiropractorTemplate() {
                         disabled
                         data-future-href={`/palvelut/${service.slug}`}
                         title="Palvelusivu ei ole käytössä esittelyvaiheessa"
-                        className="group mt-7 inline-flex items-center gap-2 bg-transparent border-none p-0 font-inter text-[13px] font-semibold text-[#344963] underline underline-offset-4 decoration-[#344963]/25 hover:decoration-[#344963]/70 transition-colors duration-300 cursor-not-allowed"
+                        className="group mt-5 inline-flex items-center gap-2 bg-transparent border-none p-0 font-inter text-[13px] font-semibold text-[#344963] underline underline-offset-4 decoration-[#344963]/25 hover:decoration-[#344963]/70 transition-colors duration-300 cursor-not-allowed"
                       >
                         Tutustu palveluun
                         <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
                       </button>
                     </div>
-                    <figure className={`col-start-2 mt-8 md:mt-0 self-center w-full rounded-[16px] border border-[#E2E5E9] bg-white px-5 py-7 md:px-7 md:py-9 shadow-[0_16px_40px_rgba(39,48,62,0.05)] ${reversed ? 'md:col-start-2 md:row-start-1' : 'md:col-start-3'}`}>
-                      <img src={service.image} alt={`${service.name}, toimintamallin kaavio`} loading="lazy" width="862" height="357" className="w-full h-auto" />
+                    <figure className={`self-center w-full ${reversed ? 'md:col-start-1 md:row-start-1' : 'md:col-start-2'}`}>
+                      <img src={service.image} alt={`${service.name}, toimintamallin kaavio`} loading="lazy" width={service.imageWidth} height="357" className="w-full h-auto" />
                       <figcaption className="sr-only">Toimintamallin vaiheet: {service.stages.join(', ')}.</figcaption>
                     </figure>
                   </article>
