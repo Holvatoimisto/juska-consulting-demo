@@ -71,28 +71,33 @@ export function ChiropractorTemplate() {
     <div className="min-h-[100dvh] font-inter antialiased overflow-x-clip">
       <Header onContact={openContact} />
 
-      <section id="etusivu" className="relative overflow-hidden bg-[#27303E]">
+      <section id="etusivu" className="relative overflow-hidden">
+        <div className="absolute inset-x-0 top-[60px] md:top-[68px] bottom-0" aria-hidden="true">
+          <img src="/assets/consulting-office.jpg" alt="" loading="eager" className="absolute inset-0 w-full h-full object-cover object-[64%_center]" />
+        </div>
+        <div className="absolute inset-0 bg-[#27303E]/65" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(39,48,62,0.65)_0%,rgba(39,48,62,0.42)_35%,rgba(39,48,62,0)_65%)]" aria-hidden="true" />
         <div className="absolute inset-0" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`, backgroundRepeat: 'repeat', backgroundSize: '128px 128px', opacity: 0.03 }} />
-        <div className="relative z-10 w-full max-w-[1500px] mx-auto px-5 md:px-10 min-[1200px]:pl-28 min-[1200px]:pr-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.75fr)] gap-10 lg:gap-16 xl:gap-24 items-center text-left min-h-[100dvh] pt-[100px] pb-12 md:pt-[108px]">
-          <div className="w-full max-w-[700px]">
+        <div className="relative z-10 w-full max-w-[1500px] mx-auto px-5 md:px-10 min-[1200px]:pl-28 min-[1200px]:pr-12 flex flex-col items-start justify-center text-left min-h-[100dvh] pt-[100px] pb-10 md:pt-[108px] md:pb-12">
+          <div className="w-full max-w-[760px]">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.1 }} className="font-inter text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C5CDD7] mb-5">Johdon strateginen kumppani</motion.p>
-            <motion.h1 initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }} className="font-cormorant text-[38px] md:text-[50px] lg:text-[56px] xl:text-[60px] font-semibold text-white leading-[1.12] md:leading-[1.08] mb-7 max-w-[680px] text-balance">
-              Selkeää suuntaa ja vaikuttavaa toteutusta vuodesta 2013.
+            <motion.h1 initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }} className="font-cormorant text-[38px] md:text-[50px] lg:text-[60px] font-semibold text-white leading-[1.12] md:leading-[1.08] mb-7 max-w-[720px]">
+              <span className="block">Selkeä suunta.</span>
+              <span className="block">Vaikuttava toteutus.</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="font-inter text-[14px] md:text-[16px] text-white/80 leading-[1.7] mb-9 max-w-[590px] text-balance">
-              Autamme yritysten johtoa ja organisaatioita visiotyössä, strategisessa johtamisessa, muutoksen johtamisessa ja uuden kulttuurin vahvistamisessa.
+            <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="font-inter text-[14px] md:text-[16px] text-white/80 leading-[1.7] mb-11 max-w-[590px] text-balance">
+              Autamme yritysten johtoa ja organisaatioita visiotyössä, strategisessa johtamisessa, muutoksen johtamisessa ja uuden kulttuurin vauhdittamisessa.
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55 }} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55 }} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-11">
               <button type="button" onClick={openContact} className="inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide cursor-pointer bg-white text-[#27303E] border border-white shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:bg-[#F3F0EB] hover:shadow-[0_8px_28px_rgba(0,0,0,0.32)] transition-all duration-300">Ota yhteyttä</button>
               <a href="#palvelut" className="inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[14px] font-semibold tracking-wide text-white border border-white/30 hover:bg-white/10 transition-colors duration-300">Tutustu palveluihin</a>
             </motion.div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.75 }} className="flex flex-col items-start gap-y-2.5 md:flex-row md:flex-wrap md:items-center md:gap-x-4 md:gap-y-2 font-inter text-[13px] text-white/85 tracking-[0.02em]">
+              <span className="inline-flex items-center gap-2.5"><span className="w-1 h-1 rounded-full bg-white/50 shrink-0" />Pitkä kokemus johto- ja kehittämistehtävistä</span>
+              <span className="text-white/30 hidden md:inline" aria-hidden="true">•</span>
+              <span className="inline-flex items-center gap-2.5"><span className="w-1 h-1 rounded-full bg-white/50 shrink-0 md:hidden" />Juska Consulting vuodesta 2013</span>
+            </motion.div>
           </div>
-          <motion.figure initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: 'easeOut' }} className="w-[180px] sm:w-[220px] lg:w-full lg:max-w-[370px] lg:justify-self-end">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-white shadow-[0_20px_50px_rgba(0,0,0,0.20)]">
-              <img src="/assets/jaana-juska.png" alt="Jaana Juska" loading="eager" width="598" height="711" className="w-full h-full object-cover object-center" />
-            </div>
-            <figcaption className="font-inter text-[12px] md:text-[13px] text-white/70 leading-[1.6] mt-4 max-w-[320px]">Yli 20 vuoden kokemus johto- ja kehittämistehtävistä</figcaption>
-          </motion.figure>
         </div>
       </section>
 
