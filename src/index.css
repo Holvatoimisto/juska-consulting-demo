@@ -45,19 +45,19 @@
   }
 
   h1, h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 500;
   }
 
   h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
   }
 }
 
 @layer utilities {
   .font-cormorant {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Source Serif 4', serif;
   }
 
   .font-inter {

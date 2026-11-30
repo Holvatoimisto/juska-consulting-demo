@@ -1,3 +1,5 @@
+import type { MouseEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Mail, Phone } from 'lucide-react';
 
 const links = [
@@ -8,6 +10,17 @@ const links = [
 ];
 
 export function Footer({ onContact = () => {} }: { onContact?: () => void }) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const handleSectionNav = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    if (pathname !== '/') {
+      navigate({ pathname: '/', hash: `#${id}` });
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <footer id="yhteystiedot" className="bg-[#27303E] pt-14 md:pt-16 pb-10 md:pb-12 px-6 md:px-12 scroll-mt-[60px]">
       <div className="max-w-[1200px] mx-auto">
@@ -20,7 +33,7 @@ export function Footer({ onContact = () => {} }: { onContact?: () => void }) {
             <h2 className="font-inter text-[13px] font-semibold uppercase tracking-[0.08em] text-white mb-4">Navigaatio</h2>
             <ul className="space-y-2.5">
               {links.map((link) => (
-                <li key={link.id}><a href={`#${link.id}`} className="font-inter text-[14px] text-[#AAB3BF] hover:text-white transition-colors no-underline">{link.label}</a></li>
+                <li key={link.id}><a href={`#${link.id}`} onClick={handleSectionNav(link.id)} className="font-inter text-[14px] text-[#AAB3BF] hover:text-white transition-colors no-underline">{link.label}</a></li>
               ))}
             </ul>
           </div>
