@@ -76,8 +76,8 @@ export function StrategiakonsultointiPage() {
                 <ScrollReveal key={situation.title} delay={index * 0.08} className="h-full">
                   <div className="h-full rounded-lg bg-[#27303E] p-7 md:p-8">
                     <span className="block w-8 h-px bg-[#AAB3BF]/60 mb-5" aria-hidden="true" />
-                    <h3 className="font-cormorant text-[24px] text-white leading-[1.25] mb-4 md:whitespace-nowrap">{situation.title}</h3>
-                    <p className="font-inter text-[14px] text-[#AAB3BF] leading-[1.75]">{situation.description}</p>
+                    <h3 className="font-cormorant text-[24px] text-[#F8F9FB] leading-[1.25] mb-4 md:whitespace-nowrap">{situation.title}</h3>
+                    <p className="font-inter text-[14px] text-[#C5CDD7] leading-[1.75]">{situation.description}</p>
                   </div>
                 </ScrollReveal>
               ))}
@@ -96,12 +96,12 @@ export function StrategiakonsultointiPage() {
                     <p>Strategiatyön tavoitteena on rakentaa yhteinen näkemys siitä, mihin organisaatio on menossa ja miten tavoitteet näkyvät sen päivittäisessä toiminnassa.</p>
                     <p>Yhteistyössä tarkastellaan organisaation nykytilannetta, strategisia tavoitteita ja johtamisen painopisteitä.</p>
                   </div>
-                  <div className="mt-5 max-w-[490px] rounded-[2px] border-l-2 border-[#344963] bg-[#E7EBEF] px-6 py-6">
+                  <div className="mt-5 max-w-[490px] rounded-[2px] border-l-2 border-[#344966] bg-[#E7EBEF] px-6 py-6">
                     <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-2">Mitä yhteistyöllä tavoitellaan</p>
                     <ul>
                       {['Yhteinen näkemys organisaation suunnasta.', 'Selkeämmät johtamisen painopisteet.', 'Yhteinen suunnitelma strategian toteuttamiselle.'].map((benefit) => (
                         <li key={benefit} className="flex items-start gap-3 border-b border-[#AAB3BF]/30 last:border-b-0 py-3.5 font-cormorant text-[19px] text-[#27303E] leading-[1.4]">
-                          <Check size={15} strokeWidth={1.8} className="shrink-0 mt-1 text-[#344963]" aria-hidden="true" />
+                          <Check size={15} strokeWidth={1.8} className="shrink-0 mt-1 text-[#344966]" aria-hidden="true" />
                           <span>{benefit}</span>
                         </li>
                       ))}
@@ -137,7 +137,7 @@ export function StrategiakonsultointiPage() {
                   {stages.map((stage, index) => (
                     <li key={stage.title} className="relative flex gap-5 pb-5 last:pb-0">
                       {index < stages.length - 1 && <span className="absolute left-[17px] top-[36px] bottom-0 w-px bg-[#AAB3BF]/45" aria-hidden="true" />}
-                      <span className="relative shrink-0 w-[36px] h-[36px] rounded-full border border-[#AAB3BF]/60 bg-white flex items-center justify-center font-inter text-[11px] font-medium text-[#344963]">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="relative shrink-0 w-[36px] h-[36px] rounded-full border border-[#AAB3BF]/60 bg-white flex items-center justify-center font-inter text-[11px] font-medium text-[#344966]">{String(index + 1).padStart(2, '0')}</span>
                       <div className="pt-0.5">
                         <h3 className="font-inter text-[15px] font-medium text-[#27303E] leading-[1.5] mb-1.5">{stage.title}</h3>
                         <p className="font-inter text-[14px] text-[#5A6A7A] leading-[1.65]">{stage.description}</p>
@@ -159,7 +159,7 @@ export function StrategiakonsultointiPage() {
               <div>
                 <p className="font-inter text-[11px] font-medium text-[#AAB3BF] tracking-[0.12em] uppercase mb-4">Asiantuntijasi</p>
                 <h2 className="font-cormorant text-[30px] md:text-[38px] text-white leading-[1.2] mb-6">Jaana Juska</h2>
-                <p className="font-inter text-[14px] md:text-[15px] text-white/75 leading-[1.8] max-w-[540px]">Toimin yritysten johdon, johtoryhmien ja avainhenkilöiden sparraajana ja kehittäjänä. Hyödynnän työssäni pitkää kokemustani yritystoiminnan johto- ja kehittämistehtävistä.</p>
+                <p className="font-inter text-[14px] md:text-[15px] text-[#C5CDD7] leading-[1.8] max-w-[540px]">Toimin yritysten johdon, johtoryhmien ja avainhenkilöiden sparraajana ja kehittäjänä. Hyödynnän työssäni pitkää kokemustani yritystoiminnan johto- ja kehittämistehtävistä.</p>
                 <div className="grid grid-cols-2 gap-5 mt-7 max-w-[420px]">
                   <div><p className="font-cormorant text-[28px] text-white leading-none mb-2">20+</p><p className="font-inter text-[11px] text-[#AAB3BF] leading-[1.6]">Vuotta johto- ja kehittämistehtävissä ennen yrityksen perustamista</p></div>
                   <div><p className="font-cormorant text-[28px] text-white leading-none mb-2">2013</p><p className="font-inter text-[11px] text-[#AAB3BF] leading-[1.6]">Juska Consulting perustettu</p></div>
@@ -177,7 +177,7 @@ export function StrategiakonsultointiPage() {
                 <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-5">Usein kysyttyä</p>
                 <h2 className="font-cormorant text-[30px] md:text-[36px] text-[#27303E] leading-[1.2] mb-5">Ennen strategiatyön aloittamista.</h2>
                 <p className="font-inter text-[14px] md:text-[15px] text-[#5A6A7A] leading-[1.75] max-w-[320px]">Tutustu strategiatyöhön ja yhteistyön aloittamiseen liittyviin kysymyksiin.</p>
-                <button type="button" onClick={openContact} className="group mt-6 inline-flex items-center gap-2 bg-transparent border-none p-0 font-inter text-[13px] font-semibold text-[#344963] underline underline-offset-4 decoration-[#344963]/25 hover:decoration-[#344963]/70 transition-colors duration-300 cursor-pointer">Ota yhteyttä <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-0.5" /></button>
+                <button type="button" onClick={openContact} className="group mt-6 inline-flex items-center gap-2 bg-transparent border-none p-0 font-inter text-[13px] font-semibold text-[#344966] underline underline-offset-4 decoration-[#344966]/25 hover:decoration-[#344966]/70 transition-colors duration-300 cursor-pointer">Ota yhteyttä <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-0.5" /></button>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
@@ -190,7 +190,7 @@ export function StrategiakonsultointiPage() {
                     <div key={faq.question} className="border-t border-[#DDE1E6]">
                       <button id={buttonId} type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenFaq(isOpen ? null : index)} className="w-full flex items-start justify-between gap-5 py-5 md:py-6 text-left bg-transparent border-none cursor-pointer">
                         <span className="font-inter text-[15px] md:text-[16px] font-medium text-[#27303E] leading-[1.5]">{faq.question}</span>
-                        <span className="shrink-0 mt-0.5 text-[#7D8998]" aria-hidden="true">{isOpen ? <Minus size={16} strokeWidth={1.5} /> : <Plus size={16} strokeWidth={1.5} />}</span>
+                        <span className="shrink-0 mt-0.5 text-[#59697A]" aria-hidden="true">{isOpen ? <Minus size={16} strokeWidth={1.5} /> : <Plus size={16} strokeWidth={1.5} />}</span>
                       </button>
                       <motion.div id={panelId} role="region" aria-labelledby={buttonId} aria-hidden={!isOpen} initial={false} animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="overflow-hidden">
                         <p className="font-inter text-[14px] text-[#5A6A7A] leading-[1.75] pr-8 pb-5 md:pb-6">{faq.answer}</p>
@@ -205,13 +205,13 @@ export function StrategiakonsultointiPage() {
 
         <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110" style={{ backgroundImage: 'url(/assets/consulting-office.jpg)' }} />
-          <div className="absolute inset-0 bg-[#27303E]/85" style={{ backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)' }} />
+          <div className="absolute inset-0 bg-[#303E50]/85" style={{ backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)' }} />
           <div className="relative z-10 w-full max-w-[560px] mx-auto px-6 py-20">
             <ScrollReveal>
               <div className="text-center">
                 <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.12em] text-[#AAB3BF] mb-5">Aloitetaan keskustelu</p>
-                <h2 className="font-cormorant text-[32px] md:text-[40px] text-white leading-[1.2] mb-5">Mikä on organisaatiosi seuraava askel?</h2>
-                <p className="font-inter text-[15px] text-white/75 leading-[1.7] mb-9 max-w-[440px] mx-auto">Keskustellaan strategisista tavoitteistanne ja siitä, miten voimme tukea niiden toteuttamista.</p>
+                <h2 className="font-cormorant text-[32px] md:text-[40px] text-[#F8F9FB] leading-[1.2] mb-5">Mikä on organisaatiosi seuraava askel?</h2>
+                <p className="font-inter text-[15px] text-[#C5CDD7] leading-[1.7] mb-9 max-w-[440px] mx-auto">Keskustellaan strategisista tavoitteistanne ja siitä, miten voimme tukea niiden toteuttamista.</p>
                 <button type="button" onClick={openContact} className="inline-flex w-full max-w-[280px] min-h-[56px] items-center justify-center px-8 py-3 rounded-lg font-inter text-[16px] font-semibold tracking-wide cursor-pointer bg-white text-[#27303E] border border-white shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:bg-[#F3F0EB] hover:shadow-[0_8px_28px_rgba(0,0,0,0.32)] transition-all duration-300">Ota yhteyttä</button>
               </div>
             </ScrollReveal>

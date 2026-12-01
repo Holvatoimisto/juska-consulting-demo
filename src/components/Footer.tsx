@@ -22,7 +22,7 @@ export function Footer({ onContact = () => {} }: { onContact?: () => void }) {
   };
 
   return (
-    <footer id="yhteystiedot" className="bg-[#27303E] pt-14 md:pt-16 pb-10 md:pb-12 px-6 md:px-12 scroll-mt-[60px]">
+    <footer id="yhteystiedot" className="bg-[#202834] pt-14 md:pt-16 pb-10 md:pb-12 px-6 md:px-12 scroll-mt-[60px]">
       <div className="max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 mb-12">
           <div>

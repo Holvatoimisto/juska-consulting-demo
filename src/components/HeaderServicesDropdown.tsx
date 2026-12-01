@@ -100,7 +100,7 @@ export function HeaderServicesDropdown({ onAllServices }: { onAllServices: (even
                 tabIndex={-1}
                 data-service-item
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-4 py-2.5 font-inter text-[13px] text-[#27303E] bg-[#F0F2F5]/70 hover:bg-[#F0F2F5] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#344963]/25"
+                className="block rounded-md px-4 py-2.5 font-inter text-[13px] text-[#27303E] bg-[#F0F2F5]/70 hover:bg-[#F0F2F5] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#344966]/25"
               >
                 {service}
               </a>
@@ -121,7 +121,7 @@ export function HeaderServicesDropdown({ onAllServices }: { onAllServices: (even
                 setOpen(false);
                 onAllServices(event);
               }}
-              className="block rounded-md px-4 py-2.5 font-inter text-[12px] font-semibold text-[#344963] hover:bg-[#F0F2F5] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#344963]/25"
+              className="block rounded-md px-4 py-2.5 font-inter text-[12px] font-semibold text-[#344966] hover:bg-[#F0F2F5] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#344966]/25"
             >
               Kaikki palvelut
             </a>

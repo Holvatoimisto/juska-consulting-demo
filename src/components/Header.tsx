@@ -37,19 +37,19 @@ export function Header({ onContact = () => {} }: { onContact?: () => void }) {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-shadow duration-300 bg-[#27303E]/95 ${scrolled ? 'shadow-[0_1px_12px_rgba(0,0,0,0.18)]' : ''}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-shadow duration-300 bg-[#242C38]/95 ${scrolled ? 'shadow-[0_1px_12px_rgba(0,0,0,0.18)]' : ''}`}>
       <div className="relative max-w-[1500px] mx-auto px-5 md:px-10 min-[1200px]:pl-28 min-[1200px]:pr-12 h-[68px] md:h-[78px] flex items-center justify-between">
         <a href="#etusivu" onClick={handleSectionNav('etusivu')} className="shrink-0 relative z-10" aria-label="Juska Consulting, etusivu">
           <img src="/assets/juska-consulting-logo-alt.png" alt="Juska Consulting" className="h-[45px] md:h-[54px] w-auto" />
         </a>
-        <div className="hidden xl:flex items-center justify-end gap-4 2xl:gap-5 ml-auto">
+        <div className="hidden xl:flex items-center justify-end gap-3 min-[1536px]:gap-5 ml-auto">
           <a href="#etusivu" onClick={handleSectionNav('etusivu')} className={desktopLinkClass}>Etusivu</a>
           <HeaderServicesDropdown onAllServices={handleSectionNav('palvelut')} />
           <a href="#osaaminen" onClick={handleSectionNav('osaaminen')} className={desktopLinkClass}>Minusta</a>
           <button type="button" disabled title="Referenssisivu ei ole käytössä esittelyvaiheessa" className="bg-transparent border-none p-0 font-inter text-[13px] font-semibold uppercase tracking-[0.08em] text-white/90 whitespace-nowrap cursor-not-allowed">Referenssit</button>
           <a href="#yhteystiedot" onClick={handleSectionNav('yhteystiedot')} className={desktopLinkClass}>Yhteystiedot</a>
         </div>
-        <button type="button" onClick={onContact} className="hidden xl:inline-flex min-h-[44px] items-center justify-center px-6 py-2.5 rounded-md font-inter text-[14px] font-semibold tracking-[0.06em] leading-none whitespace-nowrap transition-all duration-300 cursor-pointer border bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white/20 ml-5">
+        <button type="button" onClick={onContact} className="hidden xl:inline-flex min-h-[44px] items-center justify-center px-6 py-2.5 rounded-md font-inter text-[14px] font-semibold tracking-[0.06em] leading-none whitespace-nowrap transition-all duration-300 cursor-pointer border bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white/20 ml-4 min-[1536px]:ml-5">
           Ota yhteyttä
         </button>
         <button type="button" onClick={() => setMobileOpen(!mobileOpen)} className="xl:hidden text-white bg-transparent border-none cursor-pointer" aria-label={mobileOpen ? 'Sulje valikko' : 'Avaa valikko'} aria-expanded={mobileOpen}>
@@ -57,7 +57,7 @@ export function Header({ onContact = () => {} }: { onContact?: () => void }) {
         </button>
       </div>
       {mobileOpen && (
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="xl:hidden absolute top-full left-0 right-0 bg-[#27303E] border-t border-white/[0.08] px-5 py-5 shadow-[0_16px_32px_rgba(0,0,0,0.18)]">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="xl:hidden absolute top-full left-0 right-0 bg-[#242C38] border-t border-white/[0.08] px-5 py-5 shadow-[0_16px_32px_rgba(0,0,0,0.18)]">
           {links.slice(0, 3).map((link) => (
             <a key={link.id} href={`#${link.id}`} onClick={handleSectionNav(link.id)} className="block font-inter text-[14px] font-semibold uppercase tracking-wider text-white/90 py-3 border-b border-white/[0.06]">{link.label}</a>
           ))}

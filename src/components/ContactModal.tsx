@@ -47,14 +47,14 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
           >
-            <button ref={closeRef} type="button" onClick={onClose} aria-label="Sulje lomake" className="absolute right-5 top-5 w-9 h-9 flex items-center justify-center rounded-full text-[#344963] hover:bg-[#344963]/10 transition-colors cursor-pointer border-none bg-transparent">
+            <button ref={closeRef} type="button" onClick={onClose} aria-label="Sulje lomake" className="absolute right-5 top-5 w-9 h-9 flex items-center justify-center rounded-full text-[#344966] hover:bg-[#344966]/10 transition-colors cursor-pointer border-none bg-transparent">
               <X size={20} strokeWidth={1.5} />
             </button>
             <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A6A7A] mb-4">Aloitetaan keskustelu</p>
             <h2 id="contact-title" className="font-cormorant text-[32px] md:text-[38px] text-[#27303E] leading-[1.15] mb-4">Ota yhteyttä</h2>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-2 mb-7 font-inter text-[13px] text-[#344963]">
-              <a href="tel:+358405632880" className="hover:text-[#27303E] underline underline-offset-4 decoration-[#344963]/25">+358 40 563 2880</a>
-              <a href="mailto:jaana@juskaconsulting.fi" className="hover:text-[#27303E] underline underline-offset-4 decoration-[#344963]/25 break-all">jaana@juskaconsulting.fi</a>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-2 mb-7 font-inter text-[13px] text-[#344966]">
+              <a href="tel:+358405632880" className="hover:text-[#27303E] underline underline-offset-4 decoration-[#344966]/25">+358 40 563 2880</a>
+              <a href="mailto:jaana@juskaconsulting.fi" className="hover:text-[#27303E] underline underline-offset-4 decoration-[#344966]/25 break-all">jaana@juskaconsulting.fi</a>
             </div>
             <h3 className="font-cormorant text-[24px] text-[#27303E] leading-[1.2] mb-3">Jätä soittopyyntö</h3>
             <p className="font-inter text-[13px] text-[#5A6A7A] leading-[1.7] mb-6">Tämä on esittelylomake. Tietoja ei lähetetä eikä tallenneta.</p>
@@ -66,9 +66,9 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                   { id: 'email', label: 'Sähköposti', type: 'email' },
                   { id: 'phone', label: 'Puhelin', type: 'tel' },
                 ].map((field) => (
-                  <label key={field.id} htmlFor={field.id} className="font-inter text-[12px] font-medium text-[#344963]">
+                  <label key={field.id} htmlFor={field.id} className="font-inter text-[12px] font-medium text-[#344966]">
                     {field.label}
-                    <input id={field.id} name={field.id} type={field.type} autoComplete="off" className="mt-2 w-full h-[46px] rounded-lg border border-[#AAB3BF]/50 bg-white px-3.5 font-inter text-[14px] text-[#27303E] outline-none focus:border-[#344963] focus:ring-2 focus:ring-[#344963]/10 transition-all" />
+                    <input id={field.id} name={field.id} type={field.type} autoComplete="off" className="mt-2 w-full h-[46px] rounded-lg border border-[#AAB3BF]/50 bg-white px-3.5 font-inter text-[14px] text-[#27303E] outline-none focus:border-[#344966] focus:ring-2 focus:ring-[#344966]/10 transition-all" />
                   </label>
                 ))}
               </div>
